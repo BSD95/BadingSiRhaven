@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Name Page</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 500px;
+        }
+
+        /* Name Form Page */
+        .form-page {
+            background: white;
+            border-radius: 10px;
+            padding: 40px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            text-align: center;
+        }
+
+        .form-page h1 {
+            color: #333;
+            margin-bottom: 30px;
+            font-size: 28px;
+        }
+
+        .form-page input {
+            width: 100%;
+            padding: 12px;
+            font-size: 16px;
+            border: 2px solid #667eea;
+            border-radius: 5px;
+            margin-bottom: 20px;
+            transition: border-color 0.3s;
+        }
+
+        .form-page input:focus {
+            outline: none;
+            border-color: #764ba2;
+        }
+
+        .form-page button {
+            width: 100%;
+            padding: 12px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            font-size: 16px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: transform 0.2s;
+            font-weight: bold;
+        }
+
+        .form-page button:hover {
+            transform: scale(1.05);
+        }
+
+        /* Result Page */
+        .result-page {
+            background: white;
+            border-radius: 10px;
+            padding: 40px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            text-align: center;
+            display: none;
+        }
+
+        .result-page h1 {
+            color: #333;
+            margin-bottom: 20px;
+            font-size: 28px;
+        }
+
+        .result-page .name {
+            color: #667eea;
+            font-weight: bold;
+        }
+
+        .result-page p {
+            color: #666;
+            font-size: 18px;
+            margin-bottom: 30px;
+            line-height: 1.5;
+        }
+
+        .result-page img {
+            width: 100%;
+            border-radius: 8px;
+            margin-bottom: 30px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .result-page button {
+            width: 100%;
+            padding: 12px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            font-size: 16px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: transform 0.2s;
+            font-weight: bold;
+        }
+
+        .result-page button:hover {
+            transform: scale(1.05);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Form Page -->
+        <div class="form-page" id="formPage">
+            <h1>What's Your Name?</h1>
+            <input 
+                type="text" 
+                id="nameInput" 
+                placeholder="Enter your name..." 
+                onkeypress="if(event.key==='Enter') submitName()"
+            >
+            <button onclick="submitName()">Continue</button>
+        </div>
+
+        <!-- Result Page -->
+        <div class="result-page" id="resultPage">
+            <h1>Hi <span class="name" id="displayName"></span>,</h1>
+            <p>did you know...</p>
+            <p>Bading itong niggang toh? Sya si Rhaven De Roxas, pinaka bading sa buong Pilipinas!</p>
+            <img src="rhavenbading.jpeg" 
+            <button onclick="goBack()">Go Back</button>
+        </div>
+    </div>
+
+    <script>
+        function submitName() {
+            const nameInput = document.getElementById('nameInput');
+            const name = nameInput.value.trim();
+
+            if (name === '') {
+                alert('Please enter your name');
+                return;
+            }
+
+            // Show result page and hide form
+            document.getElementById('formPage').style.display = 'none';
+            document.getElementById('resultPage').style.display = 'block';
+            document.getElementById('displayName').textContent = name;
+        }
+
+        function goBack() {
+            // Show form page and hide result
+            document.getElementById('formPage').style.display = 'block';
+            document.getElementById('resultPage').style.display = 'none';
+            document.getElementById('nameInput').value = '';
+        }
+    </script>
+</body>
+</html>
